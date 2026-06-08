@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOC 911: Galactic Wit</title>
+    <style>
+        :root {
+            --bg: #05030b;
+            --panel: rgba(14, 18, 38, .72);
+            --cyan: #00f7ff;
+            --blue: #247cff;
+            --purple: #8b2cff;
+            --magenta: #ff2bd6;
+            --gold: #ffd166;
+            --chrome: #dff7ff;
+            --danger: #ff315f;
+            --green: #44ff99;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at top, #180043 0%, #05030b 45%, #000 100%);
+            color: #eefbff;
+            font-family: Impact, Haettenschweiler, "Arial Narrow Bold", system-ui, sans-serif;
+            overflow-x: hidden;
+            letter-spacing: .02em;
+        }
+
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            background: repeating-linear-gradient(to bottom,
+                    rgba(255, 255, 255, .035) 0px,
+                    rgba(255, 255, 255, .035) 1px,
+                    transparent 3px,
+                    transparent 7px);
+            mix-blend-mode: screen;
+        }
+
+        #stars {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: #020008;
+        }
+
+        .grid-bg {
+            position: fixed;
+            inset: auto 0 0 0;
+            height: 55vh;
+            z-index: -1;
+            background:
+                linear-gradient(rgba(0, 247, 255, .18) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 43, 214, .15) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: perspective(500px) rotateX(62deg);
+            transform-origin: bottom;
+            animation: gridMove 8s linear infinite;
+        }
+
+        @keyframes gridMove {
+            to {
+                background-position: 0 60px, 60px 0
+            }
+        }
+
+        header {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 90px 20px;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-card {
+            width: min(1100px, 96%);
+            padding: 55px 28px;
+            border: 2px solid rgba(0, 247, 255, .5);
+            border-radius: 28px;
+            background: linear-gradient(135deg, rgba(8, 10, 28, .75), rgba(80, 0, 120, .35));
+            box-shadow: 0 0 60px rgba(0, 247, 255, .24), inset 0 0 40px rgba(255, 43, 214, .12);
+            backdrop-filter: blur(14px);
+        }
+
+        .kicker {
+            color: var(--gold);
+            font-size: clamp(1rem, 2.4vw, 1.4rem);
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 12px 0;
+            font-size: clamp(3.4rem, 11vw, 9.5rem);
+            line-height: .85;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 4px 0 var(--cyan), -4px 0 var(--magenta), 0 0 35px var(--purple);
+            animation: glitch 2.7s infinite;
+        }
+
+        @keyframes glitch {
+
+            0%,
+            91%,
+            100% {
+                transform: none;
+                filter: none
+            }
+
+            92% {
+                transform: skew(3deg);
+                filter: hue-rotate(90deg)
+            }
+
+            94% {
+                transform: translate(-4px, 3px)
+            }
+
+            96% {
+                transform: translate(5px, -2px)
+            }
+        }
+
+        .subtitle {
+            font-family: Arial, sans-serif;
+            font-size: clamp(1.15rem, 3vw, 2rem);
+            color: #c8faff;
+            max-width: 850px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .btn {
+            border: 1px solid rgba(255, 255, 255, .28);
+            color: #fff;
+            background: linear-gradient(135deg, var(--magenta), var(--purple), var(--cyan));
+            padding: 15px 23px;
+            border-radius: 999px;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 0 22px rgba(0, 247, 255, .42);
+            font-weight: 900;
+            text-transform: uppercase;
+            transition: .25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 0 35px rgba(255, 43, 214, .7)
+        }
+
+        section {
+            padding: 85px 6vw;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: clamp(2.4rem, 6vw, 5rem);
+            margin: 0 0 20px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 2px 2px 0 var(--magenta), 0 0 22px var(--cyan);
+        }
+
+        .lead {
+            font-family: Arial, sans-serif;
+            max-width: 1050px;
+            font-size: 1.18rem;
+            line-height: 1.7;
+            color: #def9ff;
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid rgba(0, 247, 255, .35);
+            border-radius: 24px;
+            padding: 28px;
+            box-shadow: 0 0 35px rgba(0, 0, 0, .45), inset 0 0 30px rgba(0, 247, 255, .05);
+            backdrop-filter: blur(12px);
+        }
+
+        .cards,
+        .worlds,
+        .issues,
+        .vr-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .card,
+        .world,
+        .issue,
+        .vr-item {
+            position: relative;
+            min-height: 260px;
+            padding: 24px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, rgba(12, 18, 42, .88), rgba(96, 0, 125, .35));
+            border: 3px solid #fff;
+            box-shadow: 8px 8px 0 rgba(255, 43, 214, .55), 0 0 30px rgba(0, 247, 255, .18);
+            transition: .25s;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .card:before,
+        .world:before,
+        .issue:before {
+            content: "";
+            position: absolute;
+            inset: -60%;
+            background: conic-gradient(from 90deg, transparent, var(--cyan), transparent, var(--magenta), transparent);
+            opacity: .13;
+            animation: spin 7s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .card>*,
+        .world>*,
+        .issue>*,
+        .vr-item>* {
+            position: relative
+        }
+
+        .card:hover {
+            transform: translateY(-8px) rotate(-1deg);
+            box-shadow: 11px 11px 0 var(--gold), 0 0 35px var(--cyan)
+        }
+
+        .card h3,
+        .world h3,
+        .issue h3,
+        .vr-item h3 {
+            margin-top: 0;
+            font-size: 1.7rem;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .card p,
+        .world p,
+        .issue p,
+        .vr-item p,
+        .trailer p,
+        .album p,
+        .track {
+            font-family: Arial, sans-serif;
+            line-height: 1.55;
+            color: #e4fbff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(0, 247, 255, .16);
+            border: 1px solid var(--cyan);
+            color: var(--cyan);
+            margin-bottom: 10px;
+            font-family: Arial, sans-serif;
+            font-weight: 700;
+        }
+
+        .trailer {
+            display: grid;
+            gap: 18px;
+        }
+
+        .beat {
+            border-left: 5px solid var(--magenta);
+            padding: 18px;
+            background: rgba(255, 255, 255, .055);
+            border-radius: 15px;
+        }
+
+        .album {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 28px;
+        }
+
+        .cover {
+            min-height: 360px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            border-radius: 24px;
+            background:
+                radial-gradient(circle at 30% 20%, var(--cyan), transparent 25%),
+                radial-gradient(circle at 80% 70%, var(--magenta), transparent 28%),
+                linear-gradient(135deg, #070016, #1c0050);
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 45px rgba(255, 209, 102, .35);
+        }
+
+        .cover strong {
+            font-size: clamp(2.3rem, 5vw, 4.4rem);
+            text-transform: uppercase;
+            text-shadow: 0 0 25px #000;
+        }
+
+        .player {
+            padding: 24px;
+            border-radius: 22px;
+            background: rgba(0, 0, 0, .38);
+            border: 1px solid rgba(255, 255, 255, .22);
+        }
+
+        .track {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, .12);
+        }
+
+        .controls button {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: none;
+            margin: 12px 8px 0 0;
+            background: linear-gradient(135deg, var(--cyan), var(--magenta));
+            color: #000;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .visualizer {
+            display: flex;
+            gap: 6px;
+            height: 80px;
+            align-items: end;
+            margin-top: 18px;
+        }
+
+        .bar {
+            flex: 1;
+            background: linear-gradient(var(--cyan), var(--magenta));
+            border-radius: 8px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .bar:nth-child(2n) {
+            animation-delay: .2s
+        }
+
+        .bar:nth-child(3n) {
+            animation-delay: .4s
+        }
+
+        @keyframes bounce {
+            from {
+                height: 18%
+            }
+
+            to {
+                height: 100%
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: .8s
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, .82);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        .modal.open {
+            display: flex
+        }
+
+        .modal-box {
+            max-width: 850px;
+            max-height: 86vh;
+            overflow: auto;
+            background: linear-gradient(145deg, #080b20, #27003f);
+            border: 2px solid var(--cyan);
+            border-radius: 22px;
+            padding: 28px;
+            box-shadow: 0 0 60px rgba(0, 247, 255, .45);
+            font-family: Arial, sans-serif;
+        }
+
+        .close {
+            float: right;
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+        }
+
+        footer {
+            padding: 45px 20px;
+            text-align: center;
+            color: #b9f7ff;
+            border-top: 1px solid rgba(0, 247, 255, .25);
+            font-family: Arial, sans-serif;
+        }
+
+        @media(max-width:800px) {
+            .album {
+                grid-template-columns: 1fr
+            }
+
+            section {
+                padding: 65px 20px
+            }
+
+            .hero-card {
+                padding: 38px 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="stars"></canvas>
+    <div class="grid-bg"></div>
+
+    <header id="top">
+        <div class="hero-card">
+            <div class="kicker">Futuristic Gangster Rap Musical • Comedy • Action</div>
+            <h1 id="glitchTitle">DOC 911:<br>Galactic Wit</h1>
+            <p class="subtitle">A Cosmic Rap Movie Experience where bars bend physics, bass shakes empires, and one outlaw lyricist hacks reality with punchlines.</p>
+            <div class="cta-row">
+                <button class="btn" data-trailer>Watch Trailer</button>
+                <a class="btn" href="#characters">Meet the Characters</a>
+                <a class="btn" href="#music">Enter the Studioverse</a>
+                <a class="btn" href="#vr">Launch VR Experience</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="concept" class="reveal">
+        <h2 class="section-title">Movie Concept</h2>
+        <div class="panel">
+            <p class="lead">In a future where music controls minds and rhymes rule reality, DOC 911 escapes the Digital Prisonverse and battles the Corporate Frequency Syndicate to restore universal freedom of speech. Every verse is a weapon, every beat is a portal, and every joke might be the code that saves civilization.</p>
+        </div>
+    </section>
+
+    <section id="characters" class="reveal">
+        <h2 class="section-title">Character Design</h2>
+        <div class="cards" id="characterGrid"></div>
+    </section>
+
+    <section id="worlds" class="reveal">
+        <h2 class="section-title">Worlds / Planets</h2>
+        <div class="worlds">
+            <div class="world">
+                <h3>Planet Beatdown</h3>
+                <p>A chrome desert of bass craters, lowrider starships, and thunderclouds that clap on rhythm.</p>
+            </div>
+            <div class="world">
+                <h3>The Flow Fields</h3>
+                <p>Endless glowing wheat made of lyrics, bending whenever a fresh rhyme cuts through the wind.</p>
+            </div>
+            <div class="world">
+                <h3>Verse Citadel</h3>
+                <p>A floating fortress where laws are written in battle rap and judges wear golden headphones.</p>
+            </div>
+            <div class="world">
+                <h3>The Studioverse</h3>
+                <p>An infinite recording booth galaxy, filled with vocal nebulae, platinum moons, and sentient drum machines.</p>
+            </div>
+            <div class="world">
+                <h3>Digital Prisonverse</h3>
+                <p>A glitching jail dimension where censored thoughts are stored in corrupted hologram cells.</p>
+            </div>
+            <div class="world">
+                <h3>Sound Temples</h3>
+                <p>Ancient bass monasteries where monks tune galaxies with sacred turntables and forbidden syllables.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="trailer" class="reveal">
+        <h2 class="section-title">Trailer Treatment</h2>
+        <div class="trailer panel">
+            <div class="beat"><strong>Opening Narration:</strong>
+                <p>“In the year 30911, the universe stopped speaking freely… because someone copyrighted the truth.”</p>
+            </div>
+            <div class="beat"><strong>Scene Beats:</strong>
+                <p>Black screen. A bass pulse. Neon rain. DOC 911 opens one eye inside a digital cell as rhymes crawl across the walls like living code.</p>
+            </div>
+            <div class="beat"><strong>Music Cue:</strong>
+                <p>Minimal piano, distorted 808 heartbeat, then a huge orchestral drop with cyber-funk guitars.</p>
+            </div>
+            <div class="beat"><strong>Visual Shots:</strong>
+                <p>Lady Tock reverses time mid-punchline. B3R crashes through a billboard. The Cypher Monks chant in zero gravity. The Frequencer smiles from a corporate moon station.</p>
+            </div>
+            <div class="beat"><strong>On-Screen Text:</strong>
+                <p>ONE VOICE. ONE VERSE. ONE GALAXY OUT OF TUNE.</p>
+            </div>
+            <div class="beat"><strong>Final Hook:</strong>
+                <p>DOC 911 loads the Cosmic Flowbomb and says, “I came here to drop knowledge… and property damage.”</p>
+            </div>
+            <div class="beat"><strong>Ending Tagline:</strong>
+                <p>DOC 911: Galactic Wit — The revolution has a hook.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="comic" class="reveal">
+        <h2 class="section-title">Graphic Novel Arc</h2>
+        <div class="issues">
+            <div class="issue">
+                <h3>Issue 1: Broadcast of Rebellion</h3>
+                <p>A forbidden freestyle leaks across the galaxy and wakes the muted masses.</p>
+            </div>
+            <div class="issue">
+                <h3>Issue 2: The Freestyle Escape</h3>
+                <p>DOC 911 battles firewall guards using punchlines sharp enough to split pixels.</p>
+            </div>
+            <div class="issue">
+                <h3>Issue 3: Enter the Cypher Monks</h3>
+                <p>The monks teach DOC the ancient science of breath, rhythm, timing, and roasting villains.</p>
+            </div>
+            <div class="issue">
+                <h3>Issue 4: Building the Cosmic Flowbomb</h3>
+                <p>The crew assembles a lyrical superweapon powered by truth, bass, and suspicious snacks.</p>
+            </div>
+            <div class="issue">
+                <h3>Issue 5: Verse Citadel Showdown</h3>
+                <p>The final battle erupts in a courtroom, a concert, and a collapsing neon skyline at once.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="music" class="reveal">
+        <h2 class="section-title">Music Experience</h2>
+        <div class="album">
+            <div class="cover"><strong>Outlaw<br>Algorithms</strong></div>
+            <div class="player">
+                <p class="lead">A fake but dangerously believable album interface from the Studioverse archives.</p>
+                <div id="tracks"></div>
+                <div class="controls">
+                    <button id="prev">⏮</button>
+                    <button id="play">▶</button>
+                    <button id="next">⏭</button>
+                </div>
+                <p id="nowPlaying">Now spinning: Galactic Wit</p>
+                <div class="visualizer">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="vr" class="reveal">
+        <h2 class="section-title">VR Experience</h2>
+        <div class="vr-grid">
+            <div class="vr-item">
+                <h3>Fly Through Lyrics</h3>
+                <p>Dodge giant floating metaphors while bass lines turn into neon highways.</p>
+            </div>
+            <div class="vr-item">
+                <h3>Battle Rap Bosses</h3>
+                <p>Face 3D arena villains who attack with bad contracts and weak hooks.</p>
+            </div>
+            <div class="vr-item">
+                <h3>Gesture Weapons</h3>
+                <p>Throw rhyme blades, bass shields, and punchline grenades with your hands.</p>
+            </div>
+            <div class="vr-item">
+                <h3>Enter the Studioverse</h3>
+                <p>Unlock rooms where every sound becomes a physical object.</p>
+            </div>
+            <div class="vr-item">
+                <h3>Forbidden Syllables</h3>
+                <p>Collect banned words that rebuild universal free speech.</p>
+            </div>
+            <div class="vr-item">
+                <h3>Final Battle</h3>
+                <p>Defeat The Frequencer in a collapsing corporate frequency tower.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal" id="modal">
+        <div class="modal-box">
+            <button class="close" id="close">×</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <footer>
+        <strong>DOC 911: Galactic Wit</strong><br>
+        Movie. Album. Animated Series. Graphic Novel. VR Music Game. One cosmic franchise with bars.
+    </footer>
+
+    <script>
+        const canvas = document.getElementById("stars"),
+            ctx = canvas.getContext("2d");
+        let stars = [];
+
+        function sizeCanvas() {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            stars = Array.from({
+                length: 160
+            }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                z: Math.random() * 2 + 0.4,
+                r: Math.random() * 1.8 + 0.4
+            }))
+        }
+
+        function drawStars() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const s of stars) {
+                s.y += s.z;
+                if (s.y > canvas.height) {
+                    s.y = 0;
+                    s.x = Math.random() * canvas.width
+                }
+                ctx.beginPath();
+                ctx.fillStyle = Math.random() > .94 ? "#ff2bd6" : "#00f7ff";
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = ctx.fillStyle;
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            requestAnimationFrame(drawStars);
+        }
+        sizeCanvas();
+        drawStars();
+        addEventListener("resize", sizeCanvas);
+
+        const characters = [
+            ["DOC 911", "Outlaw lyricist, cosmic medic, freedom-of-speech fugitive.", "Black chrome trench coat, neon cyan armor plates, gold mic gauntlet, cracked visor.", "Reality-hacking rhymes, emergency bass blasts, surgical punchlines.", "Brilliant, funny, fearless, allergic to boring villains.", "Cyan, chrome, black, gold.", "Rapid-fire genius with dry menace and explosive comic timing."],
+            ["B3R", "Robot hype beast and tactical beat engine.", "Industrial bear-shaped exosuit, LED teeth, subwoofer chest.", "Sonic roar, beat mapping, wall-breaking loyalty.", "Sweet, chaotic, terrifying when the chorus hits.", "Electric blue, steel, hazard yellow.", "Deep robotic growl with lovable sidekick energy."],
+            ["Lady Tock", "Time-bending assassin DJ.", "Magenta clockwork jacket, mirrored shades, vinyl-blade earrings.", "Reverse verse loops, slow-motion dodges, rewind kicks.", "Elegant, sarcastic, never late unless it is strategic.", "Magenta, violet, silver.", "Cool velvet delivery with razor-sharp timing."],
+            ["The Frequencer", "Corporate mind-control maestro.", "White corporate armor, black tie, golden antenna crown.", "Brainwave hooks, silence fields, algorithmic hypnosis.", "Polite, smug, terrifyingly calm.", "Gold, white, black, toxic green.", "Smooth executive villain voice with sinister warmth."],
+            ["The Cypher Monks", "Ancient guardians of sacred rhythm.", "Hooded robes stitched with waveform scripture.", "Harmony shields, levitation chants, freestyle prophecy.", "Wise, weird, occasionally petty about rhyme schemes.", "Amber, teal, smoke gray.", "Group chant with mystical comedy beats."],
+            ["Lord Trapzoid", "Trap emperor of triangular bass realms.", "Purple cape, diamond grill mask, pyramid shoulder pads.", "808 earthquakes, ad-lib clones, luxury illusions.", "Grandiose, dramatic, deeply insecure.", "Purple, emerald, platinum.", "Boastful baritone with hilarious overconfidence."],
+            ["Sir Boom-Bap", "Old-school knight of the breakbeat order.", "Chrome armor, cassette shield, turntable lance.", "Scratch parries, drum-loop armor, nostalgia shockwaves.", "Honorable, grumpy, secretly wholesome.", "Red, chrome, ivory, black.", "Classic narrator grit with heroic boom."],
+            ["Queen PopTart", "Bubblegum rebel princess with explosive hooks.", "Pink combat gown, candy-glass crown, rocket boots.", "Melody grenades, charm shields, chorus lasers.", "Bright, savage, underestimated by everyone once.", "Pink, gold, cyan, candy white.", "Pop-star sparkle with gangster punchline confidence."]
+        ];
+
+        const grid = document.getElementById("characterGrid");
+        characters.forEach((c, i) => {
+            const el = document.createElement("div");
+            el.className = "card";
+            el.innerHTML = `<span class="badge">${c[1]}</span><h3>${c[0]}</h3><p><strong>Costume:</strong> ${c[2]}</p><p><strong>Powers:</strong> ${c[3]}</p>`;
+            el.onclick = () => openModal(`<h2>${c[0]}</h2><p><strong>Role:</strong> ${c[1]}</p><p><strong>Costume Design:</strong> ${c[2]}</p><p><strong>Powers:</strong> ${c[3]}</p><p><strong>Personality:</strong> ${c[4]}</p><p><strong>Visual Color Palette:</strong> ${c[5]}</p><p><strong>Voice / Performance Style:</strong> ${c[6]}</p>`);
+            grid.appendChild(el);
+        });
+
+        const trackList = ["Galactic Wit", "Digital Prisonverse", "Flow Fields Freestyle", "Lady Tock Reverse Verse", "Cosmic Flowbomb", "Transmission of Truth"];
+        let current = 0,
+            playing = false;
+        const tracks = document.getElementById("tracks"),
+            now = document.getElementById("nowPlaying"),
+            play = document.getElementById("play");
+
+        function renderTracks() {
+            tracks.innerHTML = "";
+            trackList.forEach((t, i) => {
+                const row = document.createElement("div");
+                row.className = "track";
+                row.innerHTML = `<span>${i+1}. ${t}</span><span>${i===current?"TRANSMITTING":"READY"}</span>`;
+                row.onclick = () => {
+                    current = i;
+                    updatePlayer()
+                };
+                tracks.appendChild(row);
+            });
+        }
+
+        function updatePlayer() {
+            now.textContent = (playing ? "Now spinning: " : "Queued: ") + trackList[current];
+            play.textContent = playing ? "⏸" : "▶";
+            renderTracks()
+        }
+        play.onclick = () => {
+            playing = !playing;
+            updatePlayer()
+        };
+        document.getElementById("next").onclick = () => {
+            current = (current + 1) % trackList.length;
+            updatePlayer()
+        };
+        document.getElementById("prev").onclick = () => {
+            current = (current - 1 + trackList.length) % trackList.length;
+            updatePlayer()
+        };
+        renderTracks();
+
+        const modal = document.getElementById("modal"),
+            content = document.getElementById("modalContent");
+
+        function openModal(html) {
+            content.innerHTML = html;
+            modal.classList.add("open")
+        }
+        document.getElementById("close").onclick = () => modal.classList.remove("open");
+        modal.onclick = e => {
+            if (e.target === modal) modal.classList.remove("open")
+        };
+
+        document.querySelector("[data-trailer]").onclick = () => openModal(`
+<h2>DOC 911: Galactic Wit — Official Trailer</h2>
+<p><strong>Black screen.</strong> A single bass note bends the stars.</p>
+<p><strong>Narrator:</strong> “They stole the signal. They muted the people. They forgot one thing… wit travels faster than light.”</p>
+<p>DOC 911 bursts from the Digital Prisonverse on a motorcycle made of broken code. Lady Tock freezes a laser midair. B3R screams a bass drop so heavy it turns a corporate tank into confetti.</p>
+<p><strong>On-screen text:</strong> THIS SUMMER, THE TRUTH GETS LOUD.</p>
+<p>The Cypher Monks open the Studioverse. Queen PopTart detonates a chorus. Sir Boom-Bap raises the cassette shield. Lord Trapzoid yells, “Respect the triangle!” for reasons nobody has time to process.</p>
+<p><strong>Final shot:</strong> The Frequencer towers above Verse Citadel as DOC 911 grips the Cosmic Flowbomb.</p>
+<p><strong>DOC 911:</strong> “Emergency broadcast: your empire needs a remix.”</p>
+<p><strong>Tagline:</strong> The revolution has a hook.</p>
+`);
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) e.target.classList.add("show")
+            })
+        }, {
+            threshold: .16
+        });
+        document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+        setInterval(() => {
+            const t = document.getElementById("glitchTitle");
+            t.style.textShadow = `${Math.random()*7-3}px 0 #00f7ff, ${Math.random()*-7+3}px 0 #ff2bd6, 0 0 35px #8b2cff`;
+        }, 180);
+    </script>
+
+</body>
+
+</html>
